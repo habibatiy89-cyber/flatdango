@@ -1,11 +1,10 @@
-//Fetch movies from db.json
 fetch("http://localhost:3000/films")
-  .then(res => res.json())
-  .then(movies => {
+  .then((res) => res.json())
+  .then((movies) => {
     const movieList = document.getElementById("movie-list");
 
-    movies.forEach(movie => {
-      // Create list button
+    movies.forEach((movie) => {
+      // Create list button for each movie
       const btn = document.createElement("button");
       btn.textContent = movie.title;
       btn.addEventListener("click", () => showMovie(movie));
@@ -30,18 +29,46 @@ function showMovie(movie) {
   const available = movie.capacity - movie.tickets_sold;
   document.getElementById("tickets").textContent = available;
 
-  // Handle buy ticket
+  // Delete button
+  const deleteContainer = document.getElementById("delete-container"); 
+  deleteContainer.innerHTML = ""; // clear old button 
+
+  const deleteButton = document.createElement("button");
+  deleteButton.textContent = "Remove Movie";
+  deleteButton.style.marginTop = "10px";
+
+  deleteButton.addEventListener("click", () => {
+    deleteFilm(movie.id);
+  });
+
+  deleteContainer.appendChild(deleteButton);
+
+  // Buy Ticket button
   const btn = document.getElementById("buy-ticket");
   btn.disabled = available <= 0;
-  btn.textContent = available > 0 ? "🎟 Buy Ticket" : "Sold Out";
+  btn.textContent = available > 0 ? "Buy Ticket" : "Sold Out";
 
   btn.onclick = () => {
     if (movie.tickets_sold < movie.capacity) {
       movie.tickets_sold++;
       const newAvailable = movie.capacity - movie.tickets_sold;
       document.getElementById("tickets").textContent = newAvailable;
-      btn.textContent = newAvailable > 0 ? "🎟 Buy Ticket" : "Sold Out";
+      btn.textContent = newAvailable > 0 ? "Buy Ticket" : "Sold Out";
       btn.disabled = newAvailable <= 0;
     }
   };
+}
+
+// Function to delete a movie 
+function deleteFilm(id) {
+  fetch(`http://localhost:3000/films/${id}`, {
+    method: "DELETE"
+  })
+    .then(res => {
+      if (res.ok) {
+        alert(`Movie with ID ${id} removed!`);
+        location.reload(); // refresh to update list
+      }
+    })
+    .catch(err => console.error("Delete failed:", err));
 }

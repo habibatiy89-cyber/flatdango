@@ -1,28 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <titlbody 
-e>Flatdango Movies</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <h1>Flatdango Movie Tickets</h1>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Flatdango Movies</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Flatdango Movie Tickets</h1>
+    <main>
+      <!-- movie list side bar -->
+      <aside id="movie-list"></aside>
 
-  <!-- Sidebar with movie list -->
-  <div id="movie-list"></div>
+      <!-- Main section -->
+      <section id="movie-details">
+        <img id="poster" src="" alt="Movie Poster" width="250" />
+        <h2 id="title"></h2>
+        <p><strong>Showtime:</strong> <span id="showtime"></span></p>
+        <p><strong>Runtime:</strong> <span id="runtime"></span> mins</p>
+        <p><strong>Description:</strong> <span id="description"></span></p>
+        <p><strong>Available Tickets:</strong> <span id="tickets"></span></p>
+        
 
-  <!-- Main details section -->
-  <div id="movie-details">
-    <img id="poster" src="" alt="Movie Poster" width="250">
-    <h2 id="title"></h2>
-    <p><strong>Showtime:</strong> <span id="showtime"></span></p>
-    <p><strong>Runtime:</strong> <span id="runtime"></span> mins</p>
-    <p><strong>Description:</strong> <span id="description"></span></p>
-    <p><strong>Available Tickets:</strong> <span id="tickets"></span></p>
-    <button id="buy-ticket"> Buy Ticket</button>
-  </div>
+        <button id="buy-ticket">Buy Ticket</button>
 
-  <script src="script.js"></script>
-</body>
+        <!--delete button container -->
+        <div id="delete-container"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
 </html>
